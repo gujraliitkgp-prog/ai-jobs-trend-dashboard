@@ -1,0 +1,14 @@
+{
+  "name": "jotran-ai-job-trend-analysis",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "collect": "node scripts/collect-and-sync.mjs",
+    "analyze": "node scripts/analyze-trends.mjs",
+    "refresh": "npm run collect && npm run analyze",
+    "validate:analytics": "node scripts/analyze-trends.mjs --check",
+    "build": "node scripts/build-site.mjs",
+    "test": "npm run validate:analytics && node scripts/test-site.mjs"
+  }
+}

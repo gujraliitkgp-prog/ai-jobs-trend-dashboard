@@ -1,0 +1,133 @@
+version: 1
+scope:
+  country: US
+  target_companies: [Anthropic, OpenAI, xAI, Google DeepMind, Microsoft AI family, Amazon AI family, Meta AI family, DeepSeek]
+
+sources:
+  - id: anthropic_greenhouse
+    company: Anthropic
+    kind: official_ats
+    authority_rank: 1
+    endpoint: https://boards-api.greenhouse.io/v1/boards/anthropic/jobs?content=true
+    cadence: every_6_hours
+    authentication: none
+    cost: free_public_endpoint
+    method: GET
+
+  - id: openai_ashby
+    company: OpenAI
+    kind: official_ats
+    authority_rank: 1
+    endpoint: https://api.ashbyhq.com/posting-api/job-board/openai?includeCompensation=true
+    cadence: every_6_hours
+    authentication: none
+    cost: free_public_endpoint
+    method: GET
+
+  - id: xai_greenhouse
+    company: xAI
+    kind: official_ats
+    authority_rank: 1
+    endpoint: https://boards-api.greenhouse.io/v1/boards/xai/jobs?content=true
+    cadence: every_6_hours
+    authentication: none
+    cost: free_public_endpoint
+    method: GET
+
+  - id: google_deepmind_official
+    company: Google DeepMind
+    kind: official_careers
+    authority_rank: 1
+    endpoint: https://deepmind.google/careers/
+    cadence: every_12_hours
+    authentication: none
+    cost: free_public_page
+    method: DISCOVER_LINKED_GOOGLE_CAREERS_POSTINGS
+    note: Do not invent a private Google endpoint; retain the official Google Careers requisition ID and URL.
+
+  - id: microsoft_named_ai_orgs
+    company: Microsoft AI family
+    kind: official_careers
+    authority_rank: 1
+    endpoint: https://apply.careers.microsoft.com/api/pcsx/search
+    cadence: every_12_hours
+    authentication: none
+    cost: free_public_endpoint
+    method: SEARCH_THEN_FETCH_OFFICIAL_DETAIL
+    note: Discovery pools are Microsoft AI/MAI, Microsoft Research/MSR and Copilot. Keep a role only when official title/team fields or explicit description membership proves named-org scope.
+
+  - id: amazon_named_ai_orgs
+    company: Amazon AI family
+    kind: official_careers
+    authority_rank: 1
+    endpoint: https://www.amazon.jobs/en/search.json
+    cadence: every_12_hours
+    authentication: none
+    cost: free_public_endpoint
+    method: SEARCH_AND_STRICT_ORG_FILTER
+    note: Discovery pools are AGI, Alexa AI and Bedrock. Generic product mentions are excluded.
+
+  - id: meta_named_ai_orgs
+    company: Meta AI family
+    kind: official_careers
+    authority_rank: 1
+    endpoint: https://www.metacareers.com/teams/technology/ai/
+    cadence: weekly_manual
+    authentication: none
+    cost: free_public_page
+    method: HUMAN_INITIATED_OFFICIAL_REVIEW
+    note: Automation is restricted. Review FAIR, GenAI and Meta AI roles manually; no unattended scraping.
+
+  - id: deepseek_official
+    company: DeepSeek
+    kind: official_careers
+    authority_rank: 1
+    endpoint: https://talent.deepseek.com/
+    cadence: monthly_manual
+    authentication: none
+    cost: free_public_page
+    method: VERIFY_US_LOCATION_ON_OFFICIAL_PAGE
+    note: Current official-page check found no verified US roles; do not infer that DeepSeek has no jobs globally.
+
+  - id: linkedin_alert_email
+    company: all
+    kind: linkedin_email
+    authority_rank: 3
+    endpoint: "job-alert email (optional, not used in this snapshot)"
+    cadence: weekly
+    authentication: none
+    cost: free
+    method: SEARCH_AND_PARSE_EMAIL
+    note: Discovery and reconciliation only; confirm every role against the official source.
+
+  - id: linkedin_manual_audit
+    company: all
+    kind: manual_audit
+    authority_rank: 3
+    endpoint: https://www.linkedin.com/jobs/jam/
+    cadence: weekly_manual
+    authentication: signed_in_chrome
+    cost: free
+    method: HUMAN_INITIATED_REVIEW
+    note: No recurring browser scraping or prohibited automation.
+
+backfill:
+  - id: internet_archive_official_payloads
+    endpoint: https://web.archive.org/cdx/search/cdx
+    cost: free
+    use: Exact archived official Greenhouse/Ashby JSON captures; pinned captures currently provide high-confidence Anthropic, OpenAI and xAI backfill.
+
+  - id: common_crawl
+    endpoint: https://index.commoncrawl.org/
+    cost: free
+    use: Locate archived official ATS/career URLs; availability and fields are incomplete.
+
+  - id: linkedin_job_library
+    endpoint: https://www.linkedin.com/job-library/
+    cost: free_public_interface
+    use: Paid LinkedIn job posts from April 2025 onward; coverage is not equivalent to all openings.
+
+  - id: nlx_research_hub
+    endpoint: https://www.nlxresearchhub.org/
+    cost: free_for_approved_researchers
+    use: Historical US job-posting research, subject to eligibility and approval.
